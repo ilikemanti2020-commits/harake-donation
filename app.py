@@ -185,14 +185,14 @@ if __name__ == '__main__':
     app = create_app()
     
     # Check for trusted certificates
-    cert_file = 'harake.hulmane.com.pem'
-    key_file = 'harake.hulmane.com-key.pem'
+    cert_file = os.environ.get('SSL_CERT_PATH', 'harake.hulmane.com.pem')
+    key_file = os.environ.get('SSL_KEY_PATH', 'harake.hulmane.com-key.pem')
     
     if os.path.exists(cert_file) and os.path.exists(key_file):
-        print("Using trusted certificates found in directory.")
+        print(f"Using trusted certificates: {cert_file}, {key_file}")
         ssl_context = (cert_file, key_file)
     else:
-        print("No custom certificates found. Using adhoc (self-signed) certificate.")
+        print(f"No custom certificates found at {cert_file}. Using adhoc (self-signed) certificate.")
         ssl_context = 'adhoc'
 
-    app.run(debug=True, port=443, ssl_context=ssl_context)
+    app.run(debug=True, host='0.0.0.0', port=443, ssl_context=ssl_context)

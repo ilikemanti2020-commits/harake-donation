@@ -25,11 +25,15 @@ spec:
           value: "app.py"
         - name: FLASK_ENV
           value: "development"
+        - name: SSL_CERT_PATH
+          value: "/etc/ssl/harake/tls.crt"
+        - name: SSL_KEY_PATH
+          value: "/etc/ssl/harake/tls.key"
         volumeMounts:
         - name: db-volume
           mountPath: /app/instance
         - name: tls-certs
-          mountPath: /app
+          mountPath: /etc/ssl/harake
           readOnly: true
       volumes:
       - name: db-volume
@@ -39,8 +43,3 @@ spec:
       - name: tls-certs
         secret:
           secretName: harake-tls-secret
-          items:
-          - key: tls.crt
-            path: harake.hulmane.com.pem
-          - key: tls.key
-            path: harake.hulmane.com-key.pem
