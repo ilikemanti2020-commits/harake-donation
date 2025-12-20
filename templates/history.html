@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>My Donations</h1>
+    <p>Your history of offerings</p>
+</div>
+
+<div style="max-width: 800px; margin: 0 auto; padding: 0 1rem;">
+    {% if donations %}
+    <div class="glass-card" style="padding: 0; overflow: hidden;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+                <tr style="background: rgba(214, 51, 132, 0.1); border-bottom: 1px solid rgba(0,0,0,0.1);">
+                    <th style="padding: 1rem; color: #d63384;">Date</th>
+                    <th style="padding: 1rem; color: #d63384;">Temple</th>
+                    <th style="padding: 1rem; color: #d63384;">Offering</th>
+                    <th style="padding: 1rem; color: #d63384;">Schedule</th>
+                    <th style="padding: 1rem; color: #d63384;">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for donation, temple in donations %}
+                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+                    <td style="padding: 1rem; color: #444;">
+                        {% if donation.donation_date %}
+                        {{ donation.donation_date }}
+                        {% else %}
+                        {{ donation.timestamp.strftime('%Y-%m-%d') }}
+                        {% endif %}
+                    </td>
+                    <td style="padding: 1rem; font-weight: 500; color: #333;">
+                        {% if temple %}
+                        {{ temple.name }}
+                        {% else %}
+                        <span style="color: #999;">-</span>
+                        {% endif %}
+                    </td>
+                    <td style="padding: 1rem; color: #444;">
+                        {{ donation.flower_type }} ({{ donation.quantity }})
+                    </td>
+                    <td style="padding: 1rem; color: #444;">
+                        {% if donation.frequency %}
+                        {{ donation.frequency }}
+                        {% else %}
+                        Only Once
+                        {% endif %}
+                    </td>
+                    <td style="padding: 1rem; font-weight: bold; color: #28a745;">
+                        ₹{{ donation.amount }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="card" style="text-align: center; padding: 3rem;">
+        <p>You haven't made any donations yet.</p>
+        <a href="{{ url_for('temples') }}" class="btn" style="margin-top: 1rem;">Make an Offering</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Payment Details</h2>
+<div
+    style="background: rgba(255,255,255,0.6); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; text-align: left; max-width: 400px; margin-left: auto; margin-right: auto;">
+    <h3
+        style="margin-top: 0; color: #d63384; font-size: 1.2rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 0.5rem;">
+        Donation Summary</h3>
+
+    {% if temple_name %}
+    <p style="margin: 0.5rem 0;"><strong>Temple:</strong> {{ temple_name }}</p>
+    {% endif %}
+
+    <p style="margin: 0.5rem 0;"><strong>Flower:</strong> {{ flower }}</p>
+    <p style="margin: 0.5rem 0;"><strong>Quantity:</strong> {{ qty }}</p>
+
+    {% if frequency %}
+    <p style="margin: 0.5rem 0;"><strong>Frequency:</strong> {{ frequency }}</p>
+    {% endif %}
+
+    {% if date %}
+    <p style="margin: 0.5rem 0;"><strong>First Offering:</strong> {{ date }}</p>
+    {% endif %}
+
+    <p style="margin-top: 1rem; font-size: 1.2rem; font-weight: bold; color: #333;">Total Amount: <span
+            style="color: #28a745;">₹{{ amount }}</span></p>
+</div>
+
+<form method="POST" action="/payment"
+    style="max-width: 400px; margin-top: 2rem; margin-left: auto; margin-right: auto;">
+    <!-- Hidden fields to pass data -->
+    <input type="hidden" name="flower" value="{{ flower }}">
+    <input type="hidden" name="quantity" value="{{ qty }}">
+    <input type="hidden" name="amount" value="{{ amount }}">
+    <input type="hidden" name="temple_id" value="{{ temple_id }}">
+    <input type="hidden" name="date" value="{{ date }}">
+    <input type="hidden" name="frequency" value="{{ frequency }}">
+
+    <h3>Mock Card Details</h3>
+    <div class="form-group">
+        <label>Card Number</label>
+        <input type="text" placeholder="0000 0000 0000 0000" disabled style="background: #eee;">
+    </div>
+    <div class="form-group" style="display: flex; gap: 10px;">
+        <div>
+            <label>Expiry</label>
+            <input type="text" placeholder="MM/YY" disabled style="background: #eee;">
+        </div>
+        <div>
+            <label>CVC</label>
+            <input type="text" placeholder="123" disabled style="background: #eee;">
+        </div>
+    </div>
+
+    <div style="display: flex; gap: 1rem; align-items: center; justify-content: flex-start; margin-top: 1rem;">
+        <button type="submit" class="btn">Confirm Payment</button>
+        <a href="{{ url_for('donate', temple_id=temple_id) }}"
+            style="text-decoration: none; color: #666; font-weight: 500;">Back to Options</a>
+    </div>
+</form>
+{% endblock %}

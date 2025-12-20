@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>Make a Donation</h1>
+    {% if temple %}
+    <h3 style="color: #d63384; margin-top: -0.5rem; margin-bottom: 2rem;">Offering to: {{ temple.name }}</h3>
+    {% endif %}
+    <p>Select your flower and quantity</p>
+</div>
+
+<form method="POST" action="{{ url_for('donate', temple_id=temple.id if temple else None) }}">
+    <div class="card-grid">
+        <label class="card">
+            <span class="flower-icon">🪷</span>
+            <h3>Lotus</h3>
+            <p>₹50.00 / unit</p>
+            <input type="radio" name="flower" value="Lotus" checked style="width: auto;"> Select
+        </label>
+        <label class="card">
+            <span class="flower-icon">🌸</span>
+            <h3>Jasmine</h3>
+            <p>₹20.00 / unit</p>
+            <input type="radio" name="flower" value="Jasmine" style="width: auto;"> Select
+        </label>
+        <label class="card">
+            <span class="flower-icon">🌹</span>
+            <h3>Rose</h3>
+            <p>₹30.00 / unit</p>
+            <input type="radio" name="flower" value="Rose" style="width: auto;"> Select
+        </label>
+    </div>
+
+    <!-- Schedule Section -->
+    <div style="margin-top: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; text-align: center;">
+        <h3 style="margin-bottom: 1rem; color: #444;">Schedule Offering</h3>
+        <div style="display: flex; gap: 3rem; justify-content: center;">
+            <div class="form-group" style="flex: 1;">
+                <label for="date">Date</label>
+                <input type="date" name="date" id="date" required style="text-align: center;">
+            </div>
+            <div class="form-group" style="flex: 1;">
+                <label for="frequency">Frequency</label>
+                <select name="frequency" id="frequency" style="text-align: center; height: 100%;">
+                    <option value="One Time">One Time</option>
+                    <option value="Daily">Daily</option>
+                    <option value="Weekly">Weekly</option>
+                    <option value="Monthly">Monthly</option>
+                    <option value="Special Occasion">Special Occasion</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group"
+        style="margin-top: 2rem; max-width: 200px; margin-left: auto; margin-right: auto; text-align: center;">
+        <label for="quantity">Quantity</label>
+        <input type="number" name="donation_quantity" id="donation_quantity" value="1" min="1" required
+            style="text-align: center;">
+    </div>
+
+    <div style="display: flex; gap: 1rem; align-items: center; justify-content: center; margin-top: 2rem;">
+        <button type="submit" class="btn">Proceed to Payment</button>
+        <a href="{{ url_for('temples') }}" style="text-decoration: none; color: #666; font-weight: 500;">Back to
+            Search</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Login</h2>
+<form method="POST" action="/login">
+    <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" name="email" id="email" required placeholder="Enter your email">
+    </div>
+    <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" required placeholder="Enter your password">
+    </div>
+    <button type="submit" class="btn">Login</button>
+</form>
+<p style="margin-top: 1rem;">Don't have an account? <a href="{{ url_for('register') }}" style="color: #d63384;">Register
+        here</a></p>
+{% endblock %}

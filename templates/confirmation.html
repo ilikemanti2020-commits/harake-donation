@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="text-align: center; padding: 2rem;">
+    <span style="font-size: 4rem;">✅</span>
+    <h2 style="color: #28a745;">Donation Successful!</h2>
+    <p>Thank you for your generous offering. May your prayers be answered.</p>
+    {% if temple_name %}
+    <p style="color: #d63384; font-weight: 600; font-size: 1.2rem; margin-top: 1rem;">Dedicated to: {{ temple_name }}
+    </p>
+    {% endif %}
+
+    <div style="margin-top: 2rem;">
+        <a href="{{ url_for('index') }}" class="btn">Return Home</a>
+        <a href="{{ url_for('donate') }}" class="btn" style="background: #6c757d; box-shadow: none;">Donate Again</a>
+    </div>
+</div>
+{% endblock %}

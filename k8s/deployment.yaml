@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: harake-app
+  labels:
+    app: harake
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: harake
+  template:
+    metadata:
+      labels:
+        app: harake
+    spec:
+      containers:
+      - name: harake
+        image: harake:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 443
+        env:
+        - name: FLASK_APP
+          value: "app.py"
+        - name: FLASK_ENV
+          value: "development"
+        volumeMounts:
+        - name: db-volume
+          mountPath: /app/instance
+        - name: tls-certs
+          mountPath: /app
+          readOnly: true
+      volumes:
+      - name: db-volume
+        hostPath:
+          path: /tmp/harake-db # For demo purposes in Kind
+          type: DirectoryOrCreate
+      - name: tls-certs
+        secret:
+          secretName: harake-tls-secret
+          items:
+          - key: tls.crt
+            path: harake.hulmane.com.pem
+          - key: tls.key
+            path: harake.hulmane.com-key.pem

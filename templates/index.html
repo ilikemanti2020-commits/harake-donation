@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <img src="{{ url_for('static', filename='TempleImage.png') }}" alt="Temple" class="hero-image">
+    <h1>Welcome to Harake</h1>
+    <p>Connecting devotees with divinity through the purity of flowers.</p>
+
+    <div class="temple-info" style="margin-top: 2rem; text-align: left;">
+        <h2>About the Temple</h2>
+        <p>Your contributions help maintain the serene atmosphere and daily rituals of our sacred space. Donating
+            flowers is a beautiful way to offer your prayers and support the temple.</p>
+    </div>
+
+    {% if not current_user.is_authenticated %}
+    <div style="margin-top: 2rem;">
+        <a href="{{ url_for('register') }}" class="btn">Join Us to Donate</a>
+    </div>
+    {% else %}
+    <div style="margin-top: 2rem;">
+        <a href="{{ url_for('temples') }}" class="btn">Make a Donation</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
